@@ -1,5 +1,13 @@
 # joshfinnie-skills
 
+## 0.2.0
+
+### Minor Changes
+
+- [#5](https://github.com/joshfinnie/skills/pull/5) [`0e36f3e`](https://github.com/joshfinnie/skills/commit/0e36f3efc550ac86633279bac5861c2c993b18d2) Thanks [@joshfinnie](https://github.com/joshfinnie)! - `humanize`'s rhythm script now also checks the whole document (choppiness, long sentences, variation, short kickers, same-sized paragraphs), reports line numbers, skips MDX imports and multi-line comments, stops counting link URLs as words, and exits 1 when it flags something.
+
+- [#2](https://github.com/joshfinnie/skills/pull/2) [`3a04b94`](https://github.com/joshfinnie/skills/commit/3a04b9461f6d50f274c1e35531f3a7d4f170c0f5) Thanks [@joshfinnie](https://github.com/joshfinnie)! - Add `og-image`, which builds a code-generated Open Graph share card and checks its meta tags, and `new-repo`, which puts a local project on GitHub with the right commit identity, a secret scan, and a private repo by default.
+
 ## 0.1.0
 
 ### Minor Changes
