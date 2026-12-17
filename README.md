@@ -8,7 +8,7 @@ See [joshfinnie.com/skills](https://joshfinnie.com/skills/) for what each one do
 
 | Skill | What it does |
 |-------|--------------|
-| [`humanize`](plugins/joshfinnie-skills/skills/humanize/SKILL.md) | Strips AI writing patterns from prose, either while drafting or as an audit of text you already have. |
+| [`humanize`](plugins/joshfinnie-skills/skills/humanize/SKILL.md) | Strips AI writing patterns from prose, either while drafting or as an audit of text you already have. Includes a script that measures sentence rhythm per paragraph and across the whole piece. |
 | [`skill-writing`](plugins/joshfinnie-skills/skills/skill-writing/SKILL.md) | Writes, reviews, and tests agent skills against the Agent Skills specification, with a dependency-free validator. |
 | [`mermaid-gen`](plugins/joshfinnie-skills/skills/mermaid-gen/SKILL.md) | Maps an existing codebase into Mermaid diagrams (architecture overview and, when there's a schema, an ER diagram), with every box backed by real imports and files. |
 | [`handoff`](plugins/joshfinnie-skills/skills/handoff/SKILL.md) | Writes a self-contained brief for another agent session, saves it to `/tmp`, and copies it to your clipboard so you can paste it into the other context. |

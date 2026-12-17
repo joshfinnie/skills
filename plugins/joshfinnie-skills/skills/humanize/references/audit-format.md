@@ -10,7 +10,7 @@ Use this structure when the task is to *report* findings rather than rewrite in 
 - **Quoted text**: the exact phrase or sentence
 - **Fix**: a specific replacement, or an instruction ("cut," "rewrite as a direct statement," "vary sentence length here")
 
-**Rhythm findings** quote the first and last sentence of the flat run, give the word counts from `scripts/rhythm.py`, and name the move: merge, split, cut, or extend.
+**Rhythm findings** quote the first and last sentence of the flat run, give the word counts from `scripts/rhythm.py`, and name the move: merge, split, cut, or extend. For whole-document findings, quote the `Document:` line and the lines it lists.
 
 **Patterns**: after the per-instance list, name anything systemic. If a transition word recurs a dozen times, or every section opens with a definition, say so once rather than burying it in twelve separate findings. Patterns are more actionable than instance counts.
 
