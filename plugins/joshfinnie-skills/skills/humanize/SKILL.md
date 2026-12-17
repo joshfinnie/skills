@@ -1,6 +1,6 @@
 ---
 name: humanize
-description: Use whenever drafting or editing prose meant for a human reader (docs, READMEs, PR descriptions, commit messages, emails, essays, code comments, Slack messages) or any writing task that doesn't have its own dedicated skill. Strips AI writing patterns like mechanical transitions, buzzwords, hedging, hype words, over-structuring, and uniform sentence rhythm, either while drafting or as a standalone audit pass on text that already exists. Triggers on "humanize this", "make this sound human", "remove the AI-isms", "this sounds like AI", "does this read as generated", "check this for AI patterns".
+description: Use whenever drafting or editing prose meant for a human reader (docs, READMEs, PR descriptions, commit messages, emails, essays, code comments, Slack messages) or any writing task that doesn't have its own dedicated skill. Strips AI writing patterns like mechanical transitions, buzzwords, hedging, hype words, over-structuring, and uniform sentence rhythm, either while drafting or as a standalone audit pass on text that already exists. Triggers on "humanize this", "make this sound human", "remove the AI-isms", "this sounds like AI", "this reads choppy", "does this read as generated", "check this for AI patterns".
 license: MIT
 metadata:
   author: Josh Finnie
@@ -55,12 +55,22 @@ AI-generated prose is recognizable because it optimizes for looking complete and
 
 **5. Vary sentence rhythm (burstiness).** AI prose clusters around one sentence length; human prose swings between extremes in the same paragraph. Never let three-plus sentences in a row land at the same length and shape. Mix short (3-8 word) punches with medium sentences and the occasional long one that runs 25+ words, winding through a qualification before it lands. Anything longer than five or six sentences should have at least one short sentence somewhere, and merging everything into medium-length compounds is just a different kind of flat. Use a fragment. Let a one-word sentence stand alone occasionally.
 
-Sentence length is hard to judge by eye, so measure it. Run `python3 scripts/rhythm.py <file>`, or pipe the text in on stdin. It prints each paragraph's sentence lengths, then each section's (text between headings), and flags flat runs, including ones that hide across short paragraphs. Fix a flagged run with a specific move:
+Sentence length is hard to judge by eye, so measure it. Run `python3 scripts/rhythm.py <file>`, or pipe the text in on stdin. It prints each paragraph's sentence lengths, then each section's (text between headings), and flags flat runs, including ones that hide across short paragraphs. Exit code 1 means it flagged something, not that it failed. Fix a flagged run with a specific move:
 
 - **Merge** two short sentences when the second depends on the first.
 - **Split** a long, evenly balanced sentence at its turn, and let one half land short.
 - **Cut** a sentence down to a fragment when its whole job is emphasis.
 - **Extend** one sentence with the qualification or example it was hinting at.
+
+Pieces of 20 or more sentences also get a `Document:` line and checks on the whole piece, because prose can vary inside every paragraph and still read flat end to end:
+
+- **Too choppy.** Usually the result of writing to a readability score. Merge pairs of short sentences that share a subject or a cause, and keep the short ones that land a point.
+- **Few long sentences.** Find an idea with a real qualification or chain of cause and effect, and let one sentence carry the whole chain.
+- **Low variation.** The two fixes above usually clear it.
+- **Short kickers.** The setup-then-punchline ending works once or twice in a piece. Fold the rest into the sentence before, or end on the specific detail instead.
+- **Same-sized paragraphs.** Split one, or let one run long.
+
+The numbers are a smoke detector, not the goal. Never pad or chop a sentence to hit a threshold, and leave a flag alone when the pattern is deliberate. After fixing a long piece, rerun the script and report the `Document:` line from before and after.
 
 In audit mode, each rhythm finding names the sentences and the move. "Vary sentence length" by itself isn't a fix. If you can't run Python, count the flattest paragraphs by hand.
 
